@@ -1,0 +1,501 @@
+/* Printable detective ID, opened from headquarters. */
+
+.dic-root {
+  --dic-gold: #dcb253;
+  --dic-ink: #2c2415;
+  color-scheme: light;
+  color: var(--dic-ink);
+  font-family: var(--font-read);
+  line-height: 1.4;
+}
+
+.dic-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  padding: 14px;
+  overflow-y: auto;
+  background: rgb(18 40 28 / 82%);
+}
+
+.dic-panel {
+  width: 100%;
+  max-width: 780px;
+  margin: auto;
+  outline: none;
+  container-type: inline-size;
+  position: relative;
+}
+
+.dic-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 26px;
+  border: 3px solid var(--dic-gold);
+  background: radial-gradient(circle at 15% 0%, #1c7a57 0%, #0d3f2d 45%, #072519 100%);
+  box-shadow: inset 0 0 0 5px #0a2e20, inset 0 0 0 6px rgba(220, 178, 83, 0.6), 0 16px 40px rgba(4, 20, 14, 0.38);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.dic-guilloche {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.16;
+}
+
+.dic-card p,
+.dic-card h2,
+.dic-card h3,
+.dic-card dl,
+.dic-card dd,
+.dic-card ol {
+  margin: 0;
+  padding: 0;
+}
+
+.dic-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dic-emblem {
+  flex: none;
+  width: 116px;
+  height: 116px;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.35));
+}
+
+.dic-titles {
+  min-width: 0;
+}
+
+.dic-document {
+  color: #d3eadd;
+  font-size: calc(17px * var(--text-scale));
+  font-style: italic;
+}
+
+.dic-card h2 {
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.dic-agency {
+  display: block;
+  color: #ffe6a0;
+  font-size: calc(33px * var(--text-scale));
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 0 #fff6d5, 0 2px 0 #7a5518, 0 4px 7px rgba(0, 0, 0, 0.45);
+}
+
+.dic-role {
+  display: block;
+  margin-top: 6px;
+  color: #fff4d6;
+  font-size: calc(20px * var(--text-scale));
+  letter-spacing: 0.1em;
+}
+
+.dic-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 196px;
+  gap: 20px;
+  align-items: center;
+  margin-top: 20px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 25% 10%, #fffaf0, #f0dfb6);
+  box-shadow: inset 0 0 28px rgba(148, 106, 38, 0.28), 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.dic-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.dic-fields > div {
+  min-width: 0;
+  padding-bottom: 6px;
+  border-bottom: 1.5px dotted #b08a3e;
+}
+
+.dic-field-wide {
+  grid-column: 1 / -1;
+}
+
+.dic-fields dt {
+  color: #6f5318;
+  font-size: calc(14px * var(--text-scale));
+}
+
+.dic-fields dd {
+  font-size: calc(18px * var(--text-scale));
+  font-weight: 700;
+}
+
+.dic-fields .dic-signature {
+  color: #0d4a35;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: calc(32px * var(--text-scale));
+  line-height: 1.1;
+}
+
+.dic-fields .dic-number {
+  padding-top: 6px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: calc(18px * var(--text-scale));
+  white-space: nowrap;
+}
+
+.dic-partner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dic-rex {
+  width: 42px;
+  height: 32px;
+}
+
+.dic-rank {
+  position: relative;
+  text-align: center;
+}
+
+.dic-medal {
+  margin-inline: auto;
+  width: 124px;
+  height: 132px;
+  filter: drop-shadow(0 4px 4px rgba(60, 40, 8, 0.35));
+}
+
+.dic-rank-label {
+  color: #6f5318;
+  font-size: calc(14px * var(--text-scale));
+}
+
+.dic-rank-title {
+  color: #0d4a35;
+  font-size: calc(20px * var(--text-scale));
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.dic-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px !important;
+}
+
+.dic-stat {
+  color: #f6edd6;
+}
+
+.dic-stat dt {
+  font-size: calc(15px * var(--text-scale));
+}
+
+.dic-stat dd {
+  font-size: calc(16px * var(--text-scale));
+}
+
+.dic-stat b {
+  color: #ffe6a0;
+  font-size: calc(27px * var(--text-scale));
+}
+
+.dic-bar {
+  display: block;
+  height: 9px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.dic-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #b9832c, #ffe28a);
+}
+
+.dic-seals {
+  margin-top: 18px;
+  padding: 14px 18px 16px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 70% 0%, #fffaf0, #efdcb0);
+  box-shadow: inset 0 0 24px rgba(148, 106, 38, 0.28), 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.dic-seals h3 {
+  color: #4f3a10;
+  font-size: calc(18px * var(--text-scale));
+}
+
+.dic-seals ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 10px 14px;
+  margin-top: 10px;
+  list-style: none;
+}
+
+.dic-slot {
+  width: 92px;
+  text-align: center;
+  color: #5f4814;
+  font-size: calc(15px * var(--text-scale));
+  font-weight: 700;
+}
+
+.dic-slot-solved {
+  color: #0d4a35;
+}
+
+.dic-slot-empty {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  margin: 4px auto 6px;
+  border: 2.5px dashed #a98440;
+  border-radius: 50%;
+  color: #94712e;
+  font-size: calc(32px * var(--text-scale));
+}
+
+.dic-seal {
+  display: block;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 2px;
+  transform: rotate(var(--dic-tilt));
+  animation: dic-press 520ms cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.dic-card .dic-motto {
+  margin-top: 16px;
+  text-align: center;
+  color: #ffe6a0;
+  font-style: italic;
+  font-size: calc(17px * var(--text-scale));
+}
+
+.dic-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.dic-toolbar p {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: calc(15px * var(--text-scale));
+  color: inherit;
+}
+
+.dic-overlay .dic-toolbar p {
+  color: #e6f3ec;
+}
+
+.dic-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 24px;
+  border: 2px solid #fff0b8;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffe9a8, #dcae48);
+  box-shadow: 0 4px 0 #7d5a1d;
+  color: #2f2207;
+  font-size: calc(17px * var(--text-scale));
+  font-weight: 700;
+}
+
+.dic-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #7d5a1d;
+}
+
+.dic-close {
+  position: absolute;
+  inset: 14px 14px auto auto;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--dic-gold);
+  border-radius: 50%;
+  background: #072519;
+  color: #ffe9ac;
+}
+
+.dic-close:focus-visible,
+.dic-button:focus-visible {
+  outline: 4px solid #ffd95e;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #072519;
+}
+
+.dic-cut {
+  display: none;
+}
+
+@keyframes dic-press {
+  from {
+    transform: rotate(var(--dic-tilt)) scale(1.9);
+    opacity: 0;
+  }
+}
+
+@container (max-width: 620px) {
+  .dic-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .dic-header {
+    gap: 12px;
+  }
+
+  .dic-emblem {
+    width: 78px;
+    height: 78px;
+  }
+
+  .dic-agency {
+    font-size: calc(21px * var(--text-scale));
+    letter-spacing: 0.02em;
+  }
+
+  .dic-role {
+    font-size: calc(16px * var(--text-scale));
+    letter-spacing: 0.05em;
+  }
+
+  .dic-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .dic-rank {
+    order: -1;
+  }
+
+  .dic-fields {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 12px;
+  }
+
+  .dic-fields .dic-number {
+    font-size: calc(16px * var(--text-scale));
+  }
+
+  .dic-stats {
+    gap: 10px;
+  }
+
+  .dic-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .dic-stat dt {
+    font-size: calc(14px * var(--text-scale));
+    hyphens: auto;
+  }
+
+  .dic-seals {
+    padding: 12px 10px;
+  }
+
+  .dic-slot {
+    width: 82px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dic-seal {
+    animation: none;
+  }
+}
+
+@media print {
+  [data-dic-print-path] > :not([data-dic-print-path], [data-dic-sheet]) {
+    display: none !important;
+  }
+
+  [data-dic-print-path] {
+    --text-scale: 1 !important;
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  [data-dic-print-path] > [data-dic-sheet] {
+    width: 176mm;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 4mm;
+    border: 1.5px dashed #777;
+    break-inside: avoid;
+  }
+
+  [data-dic-print-path] .dic-card {
+    box-shadow: inset 0 0 0 5px #0a2e20, inset 0 0 0 6px rgba(220, 178, 83, 0.6);
+  }
+
+  [data-dic-print-path] .dic-seal {
+    animation: none;
+  }
+
+  [data-dic-print-path] .dic-agency {
+    font-size: calc(26px * var(--text-scale));
+    letter-spacing: 0.03em;
+  }
+
+  [data-dic-print-path] .dic-cut {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 2mm;
+    color: #555;
+    font-size: calc(14px * var(--text-scale));
+  }
+}
